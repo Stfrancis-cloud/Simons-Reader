@@ -2,6 +2,7 @@
 
 #include "activities/Activity.h"
 #include "components/UiAppHost.h"
+#include "sync/ReadingSessionLog.h"
 
 class ReadingStatsActivity final : public Activity, protected UiAppHost {
  public:
@@ -15,4 +16,6 @@ class ReadingStatsActivity final : public Activity, protected UiAppHost {
  private:
   static void screenCallback(UiScreen& screen, void* user);
   void buildScreen(UiScreen& screen);
+    readingSessionLog::ReadingStats stats_{};
+
 };
