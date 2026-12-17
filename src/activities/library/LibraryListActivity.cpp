@@ -854,6 +854,7 @@ void LibraryListActivity::buildRows(UiScreen& screen) {
   props.action = ACTION_ROW;
   props.inputMask = fui::InputTouch | fui::InputLongPress;
   props.labelText = screen.theme().bodyText;
+  props.labelText.bold = true;
   props.labelText.maxLines = 2;
   // Breathing room between rows; the dense theme default packs the two-line
   // rows edge-to-edge.
