@@ -856,6 +856,7 @@ void LibraryListActivity::buildRows(UiScreen& screen) {
   props.labelText = screen.theme().bodyText;
   props.labelText.bold = true;
   props.labelText.maxLines = 2;
+  props.subtitleText = screen.theme().smallText;
   // Breathing room between rows; the dense theme default packs the two-line
   // rows edge-to-edge.
   props.rowGap = std::max<int16_t>(screen.theme().listRowGap, 8);
