@@ -282,6 +282,20 @@ bool readingSessionLog::upload(SyncRequest& sync) {
 }
 
 readingSessionLog::ReadingStats readingSessionLog::calculateStats() {
+  const int64_t now = clockNow();
+  const time_t currentTime = static_cast<time_t>(now);
+  struct tm localToday{};
+  if (now > 0) localtime_r(&currentTime, &localToday);
+   time_t weekStart = 0;
+  if (now > 0) {
+    struct tm monday = localToday;
+    monday.tm_mday -= (monday.tm_wday + 6) % 7;
+    monday.tm_hour = 0;
+    monday.tm_min = 0;
+    monday.tm_sec = 0;
+    monday.tm_isdst = -1;
+    weekStart = mktime(&monday);
+  }
   ReadingStats stats;
 
   if (!Storage.exists(LOG_PATH)) return stats;
@@ -307,11 +321,20 @@ readingSessionLog::ReadingStats readingSessionLog::calculateStats() {
     }
 
     const uint32_t seconds = entry["secs"] | static_cast<uint32_t>(0);
+    const int64_t start = entry["start"] | static_cast<int64_t>(0);
     if (seconds < MIN_SECONDS || seconds > MAX_SECONDS) continue;
+    if (start < MIN_START || (now > 0 && start + seconds > now + MAX_FUTURE_SECONDS)) continue;
+  const time_t sessionTime = static_cast<time_t>(start);
+    struct tm localSession{};
+    localtime_r(&sessionTime, &localSession);
+    if (now > 0 &&
+        localSession.tm_year == localToday.tm_year &&
+        localSession.tm_yday == localToday.tm_yday) {
+      stats.todaySeconds += seconds;
+    }
     stats.totalSeconds += seconds;
     ++stats.sessionCount;
-    stats.totalSeconds += seconds;
-    ++stats.sessionCount;
+    
   }
 
   file.close();
