@@ -857,7 +857,7 @@ void LibraryListActivity::buildRows(UiScreen& screen) {
   props.labelText.maxLines = 2;
   // Breathing room between rows; the dense theme default packs the two-line
   // rows edge-to-edge.
-  props.rowGap = std::max<int16_t>(screen.theme().listRowGap, 6);
+  props.rowGap = std::max<int16_t>(screen.theme().listRowGap, 8);
   props.headerUnderline = false;
   syncTabListViewport(screen, props);
 
