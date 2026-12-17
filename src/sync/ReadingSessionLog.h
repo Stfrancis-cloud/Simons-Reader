@@ -14,8 +14,14 @@ class SyncRequest;
 //   clk    1 when stamped from the clock chip, absent when from the trusted clock
 // path and title make the file readable on its own; they are never uploaded.
 // The file is never trimmed, so the full history can be uploaded to a new account.
-namespace readingSessionLog {
 
+namespace readingSessionLog {
+struct ReadingStats {
+  uint64_t todaySeconds = 0;
+  uint64_t weekSeconds = 0;
+  uint64_t totalSeconds = 0;
+  uint32_t sessionCount = 0;
+};
 // The clock session starts are stamped from: the clock chip, which the status bar also shows, on
 // readers that have one and while it holds a plausible date, else the trusted clock. 0 while
 // neither is set. fromChip, when given, says whether the chip supplied the time.
@@ -28,5 +34,6 @@ bool append(const std::string& document, const std::string& bookPath, const std:
 // Uploads sessions the configured account has not acknowledged, oldest first.
 // One call sends a bounded number; the rest follow on later syncs.
 bool upload(SyncRequest& sync);
-
+// Calculates reading statistics from the saved session history.
+ReadingStats calculateStats();
 }  // namespace readingSessionLog

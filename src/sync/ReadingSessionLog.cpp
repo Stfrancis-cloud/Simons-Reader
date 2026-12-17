@@ -280,3 +280,40 @@ bool readingSessionLog::upload(SyncRequest& sync) {
   file.close();
   return ok;
 }
+
+readingSessionLog::ReadingStats readingSessionLog::calculateStats() {
+  ReadingStats stats;
+
+  if (!Storage.exists(LOG_PATH)) return stats;
+
+  HalFile file = Storage.open(LOG_PATH);
+  if (!file) return stats;
+
+  size_t offset = 0;
+
+  const auto lineBuffer = makeUniqueNoThrow<char[]>(MAX_LINE + 1);
+  if (!lineBuffer) {
+    file.close();
+    return stats;
+  }
+
+  char* const line = lineBuffer.get();
+
+  while (readLine(file, offset, line, MAX_LINE + 1)) {
+    JsonDocument entry;
+
+    if (!SyncRequest::parse(entry, line, strlen(line))) {
+      continue;
+    }
+
+    const uint32_t seconds = entry["secs"] | static_cast<uint32_t>(0);
+    if (seconds < MIN_SECONDS || seconds > MAX_SECONDS) continue;
+    stats.totalSeconds += seconds;
+    ++stats.sessionCount;
+    stats.totalSeconds += seconds;
+    ++stats.sessionCount;
+  }
+
+  file.close();
+  return stats;
+}
