@@ -1,4 +1,5 @@
 #include "SettingsActivity.h"
+#include "activities/stats/ReadingStatsActivity.h"
 
 #include <BlePageTurner.h>
 #include <BoardConfig.h>
@@ -134,6 +135,8 @@ void SettingsActivity::rebuildSettings() {
   addAction(SettingsSection::General, StrId::STR_KEYBOARD_LAYOUTS, SettingAction::KeyboardLayouts);
   addAction(SettingsSection::Reader, StrId::STR_TEXT_SETTINGS, SettingAction::TextSettings);
   addAction(SettingsSection::Reader, StrId::STR_MANAGE_FONTS, SettingAction::DownloadFonts);
+  addAction(SettingsSection::Reader, StrId::STR_READING_STATISTICS, SettingAction::ReadingStats);
+
   if (section == SettingsSection::Controls) {
     // Remapping assigns four roles to four distinct physical front keys.
     const bool canRemapFront = !BoardConfig::hasTouch() && BoardConfig::hasHorizontalKeys();
@@ -488,6 +491,18 @@ void SettingsActivity::toggleSelectedSetting() {
                                  rebuildSettings();
                                });
         break;
+       case SettingAction::ReadingStats: {
+
+        auto activity = makeUniqueNoThrow<ReadingStatsActivity>(renderer, mappedInput);
+        if (!activity) {
+          LOG_ERR("SETTINGS", "OOM: Reading Statistics activity");
+          return;
+        }
+        startActivityForResult(
+            std::move(activity),
+            [this](const ActivityResult&) { requestUpdate(); });
+        return;
+      }
       case SettingAction::Language:
         // Row labels are translated once in rebuildRowItems() and don't
         // re-run on Pop (see ActivityManager::loop()), so a language switch

@@ -332,9 +332,13 @@ readingSessionLog::ReadingStats readingSessionLog::calculateStats() {
         localSession.tm_yday == localToday.tm_yday) {
       stats.todaySeconds += seconds;
     }
+    if (weekStart > 0 && start >= weekStart && start <= now) {
+      stats.weekSeconds += seconds;
+    }
+
     stats.totalSeconds += seconds;
     ++stats.sessionCount;
-    
+
   }
 
   file.close();

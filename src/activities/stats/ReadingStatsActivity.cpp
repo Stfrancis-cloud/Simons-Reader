@@ -74,4 +74,14 @@ screen.target().text(
       screen.takeTop(screen.target().lineHeight(style.font)),
       totalText,
       style);
+      screen.spacer(screen.theme().spaceMd);
+
+  char sessionsText[40];
+  snprintf(sessionsText, sizeof(sessionsText), "Reading Sessions: %lu",
+           static_cast<unsigned long>(stats_.sessionCount));
+
+  screen.target().text(
+      screen.takeTop(screen.target().lineHeight(style.font)),
+      sessionsText,
+      style);
 }
