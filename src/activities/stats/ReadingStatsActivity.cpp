@@ -32,6 +32,7 @@ void ReadingStatsActivity::screenCallback(UiScreen& screen, void* user) {
 }
 
 void ReadingStatsActivity::render(RenderLock&&) {
+  renderer.clearScreen();
   renderUi();
   renderer.displayBuffer(HalDisplay::FAST_REFRESH);
 }
