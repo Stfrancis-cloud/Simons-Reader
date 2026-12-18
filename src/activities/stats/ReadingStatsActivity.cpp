@@ -39,28 +39,25 @@ void ReadingStatsActivity::render(RenderLock&&) {
 
 void ReadingStatsActivity::buildScreen(UiScreen& screen) {
   const auto& style = screen.theme().bodyText;
+  const auto& headingStyle = screen.theme().titleText;
   screen.spacer(screen.theme().spaceMd);
-
 
 screen.target().text(
-      screen.takeTop(screen.target().lineHeight(style.font)),
-      "Reading Statistics",
-      style);
+    screen.takeTop(screen.target().lineHeight(headingStyle.font)),
+    "Reading Statistics",
+    headingStyle);
 
-  screen.spacer(screen.theme().spaceMd);
-  screen.spacer(screen.theme().spaceMd);
-
-char todayText[40];
+screen.spacer(screen.theme().spaceMd);
+  char todayText[40];
+ 
   snprintf(todayText, sizeof(todayText), "Today: %llu h %llu min",
            static_cast<unsigned long long>(stats_.todaySeconds / 3600),
            static_cast<unsigned long long>((stats_.todaySeconds % 3600) / 60));
 
   screen.target().text(
-      screen.takeTop(screen.target().lineHeight(style.font)),
-      todayText,
-      style);
-      screen.spacer(screen.theme().spaceMd);
-
+    screen.takeTop(screen.target().lineHeight(headingStyle.font)),
+todayText,
+    headingStyle);
 char weekText[40];
   snprintf(weekText, sizeof(weekText), "This Week: %llu h %llu min",
            static_cast<unsigned long long>(stats_.weekSeconds / 3600),
@@ -89,4 +86,4 @@ char totalText[40];
       screen.takeTop(screen.target().lineHeight(style.font)),
       sessionsText,
       style);
-}
+} 
