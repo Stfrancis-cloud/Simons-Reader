@@ -47,7 +47,7 @@ screen.target().text(
     "Reading Statistics",
     headingStyle);
 
-screen.spacer(screen.theme().spaceMd);
+screen.spacer(screen.theme().spaceMd * 3);
   char todayText[40];
  
   snprintf(todayText, sizeof(todayText), "Today: %llu h %llu min",
@@ -58,6 +58,7 @@ screen.spacer(screen.theme().spaceMd);
     screen.takeTop(screen.target().lineHeight(headingStyle.font)),
 todayText,
     headingStyle);
+    screen.spacer(screen.theme().spaceMd * 3);
 char weekText[40];
   snprintf(weekText, sizeof(weekText), "This Week: %llu h %llu min",
            static_cast<unsigned long long>(stats_.weekSeconds / 3600),
@@ -66,7 +67,7 @@ char weekText[40];
       screen.takeTop(screen.target().lineHeight(style.font)),
       weekText,
       style);
-      screen.spacer(screen.theme().spaceMd);
+      screen.spacer(screen.theme().spaceMd * 2);
 
 char totalText[40];
   snprintf(totalText, sizeof(totalText), "All Time: %llu h %llu min",
@@ -76,8 +77,7 @@ char totalText[40];
       screen.takeTop(screen.target().lineHeight(style.font)),
       totalText,
       style);
-      screen.spacer(screen.theme().spaceMd);
-
+      screen.spacer(screen.theme().spaceMd * 3);
   char sessionsText[40];
   snprintf(sessionsText, sizeof(sessionsText), "Reading Sessions: %lu",
            static_cast<unsigned long>(stats_.sessionCount));
