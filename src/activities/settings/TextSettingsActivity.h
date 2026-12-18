@@ -48,7 +48,8 @@ class TextSettingsActivity final : public UiTabListActivity {
 #if CROSSPOINT_VECTOR_FONTS
     PublisherFonts,  // option popup, not a checkbox
 #endif
-    Count
+FontWeight,
+Count
   };
 
   // --- UiTabListActivity contract ---

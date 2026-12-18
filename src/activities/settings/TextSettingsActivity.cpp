@@ -31,8 +31,15 @@ constexpr StrId LAYOUT_ROW_NAME_IDS[] = {
 constexpr StrId STYLE_ROW_NAME_IDS[] = {StrId::STR_FOCUS_READING, StrId::STR_HYPHENATION_NO_PREVIEW,
                                         StrId::STR_EMBEDDED_STYLE_NO_PREVIEW, StrId::STR_TEXT_AA_NO_PREVIEW,
 #if CROSSPOINT_VECTOR_FONTS
-                                        StrId::STR_PUBLISHER_FONTS
+                                        StrId::STR_PUBLISHER_FONTS,
 #endif
+    StrId::STR_FONT_WEIGHT,
+};
+// Simon's Reader V4 - Font weight choices
+constexpr StrId FONT_WEIGHT_IDS[] = {
+    StrId::STR_FONT_WEIGHT_REGULAR,
+    StrId::STR_FONT_WEIGHT_MEDIUM,
+    StrId::STR_FONT_WEIGHT_BOLD
 };
 #if CROSSPOINT_VECTOR_FONTS
 constexpr StrId PUBLISHER_FONTS_IDS[] = {StrId::STR_STATE_OFF, StrId::STR_PUBLISHER_FONTS_ACCENTS,
@@ -238,14 +245,18 @@ void TextSettingsActivity::buildScreen(UiScreen& screen) {
       case Tab::Layout:
         rowValues_[i] = layoutValueText(i);
         break;
+case Tab::Style:
 #if CROSSPOINT_VECTOR_FONTS
-      case Tab::Style:
-        if (i == static_cast<int>(StyleRow::PublisherFonts)) {
+              if (i == static_cast<int>(StyleRow::PublisherFonts)) {
           const uint8_t v = SETTINGS.publisherFonts;
           rowValues_[i] = I18N.get(v < std::size(PUBLISHER_FONTS_IDS) ? PUBLISHER_FONTS_IDS[v] : StrId::STR_STATE_OFF);
         }
+   #endif
+   if (i == static_cast<int>(StyleRow::FontWeight)) {
+          const uint8_t v = SETTINGS.fontWeight;
+          rowValues_[i] = I18N.get(FONT_WEIGHT_IDS[v < std::size(FONT_WEIGHT_IDS) ? v : 0]);
+        }
         break;
-#endif
       default:
         break;
     }
@@ -281,6 +292,7 @@ const char* TextSettingsActivity::confirmLabelText() const {
     case Tab::Layout:
       return ringPos() - 1 == static_cast<int>(LayoutRow::ParaSpacing) ? tr(STR_TOGGLE) : tr(STR_SELECT);
     case Tab::Style:
+          if (ringPos() - 1 == static_cast<int>(StyleRow::FontWeight)) return tr(STR_SELECT);
 #if CROSSPOINT_VECTOR_FONTS
       if (ringPos() - 1 == static_cast<int>(StyleRow::PublisherFonts)) return tr(STR_SELECT);
 #endif
@@ -525,7 +537,19 @@ void TextSettingsActivity::confirmStyleRow(int row) {
       return;
 #endif
 
-    default:
+ case StyleRow::FontWeight:
+      optionPopup_.show(
+          StrId::STR_FONT_WEIGHT,
+          FONT_WEIGHT_IDS,
+          static_cast<int>(std::size(FONT_WEIGHT_IDS)),
+          SETTINGS.fontWeight,
+          [](int idx) {
+            SETTINGS.fontWeight = static_cast<uint8_t>(idx);
+            SETTINGS.saveToFile();
+          });
+      requestUpdate();
+      return;   
+      default:
       return;
   }
   SETTINGS.saveToFile();
