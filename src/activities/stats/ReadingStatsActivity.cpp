@@ -39,17 +39,21 @@ void ReadingStatsActivity::render(RenderLock&&) {
 
 void ReadingStatsActivity::buildScreen(UiScreen& screen) {
   const auto& style = screen.theme().bodyText;
-
   screen.spacer(screen.theme().spaceMd);
+
+
 screen.target().text(
       screen.takeTop(screen.target().lineHeight(style.font)),
       "Reading Statistics",
       style);
-      screen.spacer(screen.theme().spaceMd);
 
-  char todayText[40];
-  snprintf(todayText, sizeof(todayText), "Today: %llu minutes",
-           static_cast<unsigned long long>(stats_.todaySeconds / 60));
+  screen.spacer(screen.theme().spaceMd);
+  screen.spacer(screen.theme().spaceMd);
+
+char todayText[40];
+  snprintf(todayText, sizeof(todayText), "Today: %llu h %llu min",
+           static_cast<unsigned long long>(stats_.todaySeconds / 3600),
+           static_cast<unsigned long long>((stats_.todaySeconds % 3600) / 60));
 
   screen.target().text(
       screen.takeTop(screen.target().lineHeight(style.font)),
@@ -57,20 +61,20 @@ screen.target().text(
       style);
       screen.spacer(screen.theme().spaceMd);
 
-  char weekText[40];
-  snprintf(weekText, sizeof(weekText), "This Week: %llu minutes",
-           static_cast<unsigned long long>(stats_.weekSeconds / 60));
-
+char weekText[40];
+  snprintf(weekText, sizeof(weekText), "This Week: %llu h %llu min",
+           static_cast<unsigned long long>(stats_.weekSeconds / 3600),
+           static_cast<unsigned long long>((stats_.weekSeconds % 3600) / 60));
   screen.target().text(
       screen.takeTop(screen.target().lineHeight(style.font)),
       weekText,
       style);
       screen.spacer(screen.theme().spaceMd);
 
-  char totalText[40];
-  snprintf(totalText, sizeof(totalText), "All Time: %llu hours",
-           static_cast<unsigned long long>(stats_.totalSeconds / 3600));
-
+char totalText[40];
+  snprintf(totalText, sizeof(totalText), "All Time: %llu h %llu min",
+           static_cast<unsigned long long>(stats_.totalSeconds / 3600),
+           static_cast<unsigned long long>((stats_.totalSeconds % 3600) / 60));
   screen.target().text(
       screen.takeTop(screen.target().lineHeight(style.font)),
       totalText,
