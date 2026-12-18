@@ -65,6 +65,7 @@ class ChapterHtmlSlimParser {
   uint16_t viewportHeight;
   bool hyphenationEnabled;
   bool focusReadingEnabled;
+    uint8_t fontWeight = 0;
   const CssParser* cssParser;
   bool embeddedStyle;
   uint8_t imageRendering;
@@ -348,6 +349,7 @@ class ChapterHtmlSlimParser {
   }
   void setParagraphIndentSpaces(const uint8_t spaces) { paragraphIndentSpaces = spaces; }
   void setPublisherFonts(const PublisherFonts mode) { publisherFonts = mode; }
+  void setFontWeight(const uint8_t weight) { fontWeight = weight; }
 
   // One-shot parse: builds every page before returning (begin + step* + finish).
   bool parseAndBuildPages();

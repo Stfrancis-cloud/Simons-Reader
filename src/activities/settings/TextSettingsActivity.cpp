@@ -38,7 +38,6 @@ constexpr StrId STYLE_ROW_NAME_IDS[] = {StrId::STR_FOCUS_READING, StrId::STR_HYP
 // Simon's Reader V4 - Font weight choices
 constexpr StrId FONT_WEIGHT_IDS[] = {
     StrId::STR_FONT_WEIGHT_REGULAR,
-    StrId::STR_FONT_WEIGHT_MEDIUM,
     StrId::STR_FONT_WEIGHT_BOLD
 };
 #if CROSSPOINT_VECTOR_FONTS
