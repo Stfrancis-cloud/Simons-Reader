@@ -40,13 +40,14 @@ void ReadingStatsActivity::render(RenderLock&&) {
 void ReadingStatsActivity::buildScreen(UiScreen& screen) {
   const auto& style = screen.theme().bodyText;
   const auto& headingStyle = screen.theme().titleText;
+  auto centredHeading = headingStyle;
+centredHeading.align = freeink::ui::TextAlign::Center;
   screen.spacer(screen.theme().spaceMd);
 
 screen.target().text(
     screen.takeTop(screen.target().lineHeight(headingStyle.font)),
-    "Reading Statistics",
-    headingStyle);
-
+   "SIMON'S READING STATS",
+centredHeading);
 screen.spacer(screen.theme().spaceMd * 3);
   char todayText[40];
  
@@ -55,18 +56,18 @@ screen.spacer(screen.theme().spaceMd * 3);
            static_cast<unsigned long long>((stats_.todaySeconds % 3600) / 60));
 
   screen.target().text(
-    screen.takeTop(screen.target().lineHeight(headingStyle.font)),
+       screen.takeTop(screen.target().lineHeight(headingStyle.font)),
 todayText,
-    headingStyle);
+centredHeading);
     screen.spacer(screen.theme().spaceMd * 3);
 char weekText[40];
   snprintf(weekText, sizeof(weekText), "This Week: %llu h %llu min",
            static_cast<unsigned long long>(stats_.weekSeconds / 3600),
            static_cast<unsigned long long>((stats_.weekSeconds % 3600) / 60));
   screen.target().text(
-      screen.takeTop(screen.target().lineHeight(style.font)),
+      screen.takeTop(screen.target().lineHeight(centredHeading.font)),
       weekText,
-      style);
+      centredHeading);
       screen.spacer(screen.theme().spaceMd * 2);
 
 char totalText[40];
@@ -74,16 +75,19 @@ char totalText[40];
            static_cast<unsigned long long>(stats_.totalSeconds / 3600),
            static_cast<unsigned long long>((stats_.totalSeconds % 3600) / 60));
   screen.target().text(
-      screen.takeTop(screen.target().lineHeight(style.font)),
-      totalText,
-      style);
-      screen.spacer(screen.theme().spaceMd * 3);
+    screen.takeTop(screen.target().lineHeight(centredHeading.font)),
+    totalText,
+    centredHeading);
+screen.spacer(60);
   char sessionsText[40];
   snprintf(sessionsText, sizeof(sessionsText), "Reading Sessions: %lu",
            static_cast<unsigned long>(stats_.sessionCount));
 
-  screen.target().text(
-      screen.takeTop(screen.target().lineHeight(style.font)),
-      sessionsText,
-      style);
+  auto centredBody = style;
+centredBody.align = freeink::ui::TextAlign::Center;
+
+screen.target().text(
+    screen.takeTop(screen.target().lineHeight(centredBody.font)),
+    sessionsText,
+    centredBody);
 } 
