@@ -1,3 +1,41 @@
+# Simon's Reader
+
+A customised edition of CrossPoint Reader for the original Xteink X4 and Xteink X3.
+
+## About this project
+
+Simon's Reader is a personal project developed by Simon Dixon, building upon the excellent open-source CrossPoint Reader firmware.
+
+The aim is to combine traditional book typography with a clean, modern reading interface.
+
+## Custom features
+
+- Adjustable font weight for a more comfortable reading experience.
+- Customised Reading Statistics.
+- Improved typography and font presentation.
+- Bookmark support.
+- Support for custom fonts stored on the SD card.
+
+## Supported devices
+
+- Original Xteink X4
+- Xteink X3
+
+## Acknowledgements
+
+Simon's Reader is based on CrossPoint Reader, created and maintained by the CrossPoint Reader organisation and its contributors.
+
+My sincere thanks go to the original developers and the wider open-source community whose work made this project possible.
+
+The original CrossPoint Reader project is available at:
+https://github.com/crosspoint-reader/crosspoint-reader
+
+This project retains the original MIT Licence and copyright notices.
+
+---
+
+# Original CrossPoint Reader Documentation
+
 # CrossPoint Reader
 
 [![Fund contributors](https://img.shields.io/badge/%F0%9F%91%91_Fund_contributors-royalty.dev-BB953A?style=for-the-badge&labelColor=1a1a1a)](https://app.royalty.dev/crosspoint-reader/crosspoint-reader)
