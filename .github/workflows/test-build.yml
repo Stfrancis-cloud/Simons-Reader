@@ -1,0 +1,22 @@
+name: Test Simon's Reader Build
+
+on:
+  push:
+    branches:
+      - simons-reader
+  workflow_dispatch:
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Simon's Reader
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Confirm project files
+        run: |
+          test -f platformio.ini
+          test -f partitions.csv
+          echo "Project files found"
