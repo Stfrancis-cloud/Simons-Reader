@@ -31,5 +31,9 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install "platformio==6.1.19"
 
+      - name: Check SCons version
+        run: |
+          pio pkg list -g
+
       - name: Compile X3/X4 firmware
         run: pio run -e default -j1
