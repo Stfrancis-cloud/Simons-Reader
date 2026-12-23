@@ -44,3 +44,10 @@ jobs:
           ~/.platformio/penv/bin/pio --version
       - name: Compile X3/X4 firmware
         run: pio run -e default -j1
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: Simons-Reader-Firmware
+          path: .pio/build/default/firmware.bin
+          if-no-files-found: error
