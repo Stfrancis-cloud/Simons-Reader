@@ -35,5 +35,12 @@ jobs:
         run: |
           pio pkg list -g
 
+      - name: Pin pioarduino core in PlatformIO environment
+        run: |
+          set -euo pipefail
+          pio pkg install -e default
+          # Keep the nested core aligned with pioarduino 6.1.19.
+          python -m pip install --python ~/.platformio/penv/bin/python "pioarduino==6.1.19"
+          ~/.platformio/penv/bin/pio --version
       - name: Compile X3/X4 firmware
         run: pio run -e default -j1
