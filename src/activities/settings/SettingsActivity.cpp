@@ -737,9 +737,8 @@ void SettingsActivity::buildScreen(UiScreen& screen) {
   props.valueInset = 8;               // air between the value and the row edge
   // Touch uses the standard list sizing, as in Bluetooth; buttons keep compact labels.
   // maxLines also marks smallText as explicit so the list does not replace it with bodyText.
-props.labelText = (mappedInput.hasTouch() || renderer.getScreenWidth() == 528)
-                     ? screen.theme().bodyText : screen.theme().smallText;
-  props.labelText.maxLines = 2;  syncListViewport(screen, props);
+
+props.labelText = screen.theme().bodyText;  props.labelText.maxLines = 2;  syncListViewport(screen, props);
   screen.list(props);
 }
 

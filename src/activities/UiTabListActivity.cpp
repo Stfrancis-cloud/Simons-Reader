@@ -127,10 +127,11 @@ void UiTabListActivity::buildTabBar(UiScreen& screen) {
     tabProps.text = screen.theme().bodyText;
     tabProps.tabInset = fui::Insets{4, 4, 7, 4};
     tabProps.contentInset = fui::Insets{2, 0, 2, 0};
-  } else {
-    tabProps.text = screen.theme().smallText;
+ } else {
+    tabProps.text = renderer.getScreenWidth() == 528
+                        ? screen.theme().bodyText
+                        : screen.theme().smallText;
     tabProps.gap = static_cast<int16_t>(metrics.tabSpacing);
-    // Unfocused state: no bottom inset, so the pill (and the 2px selected
     // underline drawn along its bottom edge) reaches the band's 1px divider —
     // legacy Lyra drew the underline sitting on that rule, not floating above.
     tabProps.tabInset = tabsFocused ? fui::Insets{2, 4, 4, 4} : fui::Insets{2, 4, 0, 4};

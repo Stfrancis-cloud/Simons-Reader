@@ -345,9 +345,9 @@ void LyraTheme::drawButtonMenu(GfxRenderer& renderer, Rect rect, int buttonCount
     const char* label = labelStr.c_str();
     int textX = tileRect.x + 16;
     const int menuFont = renderer.getScreenWidth() == 528
-                         ? NOTOSANS_16_FONT_ID : UI_12_FONT_ID;
-const int lineHeight = renderer.getLineHeight(menuFont);
-const int textY = tileRect.y + (LyraMetrics::values.menuRowHeight - lineHeight) / 2;
+                         ? NOTOSANS_14_FONT_ID : UI_12_FONT_ID;
+    const int lineHeight = renderer.getLineHeight(menuFont);
+    const int textY = tileRect.y + (LyraMetrics::values.menuRowHeight - lineHeight) / 2;
     if (rowIcon != nullptr) {
       UIIcon icon = rowIcon(i);
       const uint8_t* iconBitmap = iconForName(icon);
@@ -357,6 +357,6 @@ const int textY = tileRect.y + (LyraMetrics::values.menuRowHeight - lineHeight) 
       }
     }
 
-    renderer.drawText(menuFont, textX, textY, label, true);
+    renderer.drawText(menuFont, textX, textY, label, true, EpdFontFamily::BOLD);
   }
 }

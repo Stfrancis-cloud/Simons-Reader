@@ -65,7 +65,12 @@ inline void applySharedUiTheme(App& app, const freeink::ui::GfxRendererTarget& t
 // metrics from the body font's line height.
 inline freeink::ui::GfxRendererTarget makeUiTarget(const GfxRenderer& renderer) {
   freeink::ui::GfxRendererTarget target(renderer, BoardConfig::hasTouch());
-  const auto spec = uiScaleSpec();
+
+  auto spec = uiScaleSpec();
+  if (renderer.getScreenWidth() == 528) {
+    spec.bodyFontId = NOTOSANS_14_FONT_ID;
+  }
+
   target.setFont(freeink::ui::GfxRendererTarget::FONT_SMALL, spec.smallFontId);
   target.setFont(freeink::ui::GfxRendererTarget::FONT_BODY, spec.bodyFontId);
   target.setFont(freeink::ui::GfxRendererTarget::FONT_TITLE, spec.titleFontId);
