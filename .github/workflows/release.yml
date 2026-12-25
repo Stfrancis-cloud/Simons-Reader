@@ -31,7 +31,8 @@ jobs:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           version="${RELEASE_TAG#v}"
-          configured_version="1.0.0"
+          configured_version="$(sed -n '/^\[crosspoint\]/,/^\[/ s/^release_version *= *//p' platformio.ini | head -n1)"
+          test -n "$configured_version"
           if [ "${{ github.event.release.prerelease }}" = "true" ]; then
             test "$version" = "${configured_version}rc"
           else
